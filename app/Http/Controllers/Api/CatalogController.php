@@ -17,6 +17,8 @@ class CatalogController extends Controller
      */
     public function index(Request $request): JsonResponse
     {
+        Vehicle::purgeExpiredDemo();
+
         $slug = $request->query('company');
 
         $company = $slug ? Company::where('slug', $slug)->first() : null;

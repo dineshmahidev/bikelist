@@ -9,10 +9,16 @@ const homeFor = (user) => (user?.role === 'admin' ? '/admin' : '/partner');
 
 export default function PartnerLogin() {
     const { loading, user } = useSession();
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
+    const [email, setEmail] = useState('partner@usedbike.local');
+    const [password, setPassword] = useState('Partner@123');
     const [error, setError] = useState('');
     const [busy, setBusy] = useState(false);
+
+    const fillDemo = (demoEmail, demoPassword) => {
+        setEmail(demoEmail);
+        setPassword(demoPassword);
+        setError('');
+    };
 
     useEffect(() => {
         if (!loading && user) {
@@ -114,6 +120,36 @@ export default function PartnerLogin() {
                             {busy ? 'Signing in…' : 'Sign in'}
                         </PrimaryButton>
                     </form>
+
+                    <div className="mt-5 rounded-xl border border-amber-500/25 bg-amber-500/10 p-3.5 text-xs">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="font-bold text-amber-200">Demo accounts (click to fill)</span>
+                            <span className="rounded bg-amber-400 px-1.5 py-0.5 text-[9px] font-extrabold uppercase text-black">
+                                Demo
+                            </span>
+                        </div>
+                        <div className="mt-2 grid gap-1.5">
+                            <button
+                                type="button"
+                                onClick={() => fillDemo('partner@usedbike.local', 'Partner@123')}
+                                className="flex items-center justify-between rounded-lg border border-white/10 bg-black/30 px-2.5 py-1.5 text-left text-[11px] text-slate-200 transition hover:border-amber-400/50"
+                            >
+                                <span className="font-semibold">Partner</span>
+                                <span className="font-mono text-slate-400">partner@usedbike.local / Partner@123</span>
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => fillDemo('admin@usedbike.local', 'Admin@123')}
+                                className="flex items-center justify-between rounded-lg border border-white/10 bg-black/30 px-2.5 py-1.5 text-left text-[11px] text-slate-200 transition hover:border-amber-400/50"
+                            >
+                                <span className="font-semibold">Admin</span>
+                                <span className="font-mono text-slate-400">admin@usedbike.local / Admin@123</span>
+                            </button>
+                        </div>
+                        <p className="mt-2 text-[11px] text-amber-200/80">
+                            Vehicles added during a demo stay live in the store for 15 minutes.
+                        </p>
+                    </div>
 
                     <p className="mt-5 text-center text-xs text-slate-500">
                         Need an account? Contact UsedBike —{' '}

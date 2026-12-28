@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Facades\File;
 
 class Vehicle extends Model
 {
@@ -34,6 +35,7 @@ class Vehicle extends Model
         'status',
         'expires_at',
         'sold_at',
+        'demo_expires_at',
     ];
 
     protected $appends = ['emi', 'photos'];
@@ -50,6 +52,7 @@ class Vehicle extends Model
             'images' => 'array',
             'expires_at' => 'date',
             'sold_at' => 'datetime',
+            'demo_expires_at' => 'datetime',
         ];
     }
 
@@ -60,7 +63,7 @@ class Vehicle extends Model
 
     /**
      * Only live listings reach the public site: active, not sold,
-     * and still inside the show-until date.
+     * still inside the show-until date, and within any 15-min demo window.
      */
     public function scopeListed(Builder $query): Builder
     {
@@ -69,7 +72,31 @@ class Vehicle extends Model
             ->where(function (Builder $date) {
                 $date->whereNull('expires_at')->orWhereDate('expires_at', '>=', now()->toDateString());
             })
+            ->where(function (Builder $demo) {
+                $demo->whereNull('demo_expires_at')->orWhere('demo_expires_at', '>', now());
+            })
             ->whereHas('company', fn (Builder $company) => $company->where('is_active', true));
+    }
+
+    /** Remove user-added demo listings once their 15-minute window elapses. */
+    public static function purgeExpiredDemo(): void
+    {
+        $expired = static::whereNotNull('demo_expires_at')
+            ->where('demo_expires_at', '<=', now())
+            ->get();
+
+        foreach ($expired as $vehicle) {
+            foreach ($vehicle->imageList() as $url) {
+                $relative = ltrim($url, '/');
+                if (str_starts_with($relative, 'uploads/')) {
+                    $full = public_path($relative);
+                    if (File::isFile($full)) {
+                        File::delete($full);
+                    }
+                }
+            }
+            $vehicle->delete();
+        }
     }
 
     public function isExpired(): bool
@@ -158,6 +185,8 @@ class Vehicle extends Model
             'status' => $this->status,
             'expires_at' => $this->expires_at?->toDateString(),
             'sold_at' => $this->sold_at?->toDateTimeString(),
+            'demo_expires_at' => $this->demo_expires_at?->toIso8601String(),
+            'is_demo' => true,
             'is_expired' => $this->isExpired(),
             'is_sold' => $this->isSold(),
             'days_left' => $this->daysLeft(),

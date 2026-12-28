@@ -126,10 +126,15 @@ export default function BikeDetailsModal({ bike, onClose }) {
                                 className="h-[38vh] w-full object-cover sm:h-[52vh] sm:object-contain lg:h-[calc(100vh-230px)] lg:min-h-[420px]"
                             />
 
-                            <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded bg-[#16a34a] px-2 py-0.5 text-[10px] font-semibold text-white">
-                                <CheckCircleIcon className="h-3 w-3" strokeWidth={2.4} />
-                                Available
-                            </span>
+                            <div className="absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
+                                <span className="inline-flex items-center gap-1 rounded bg-[#16a34a] px-2 py-0.5 text-[10px] font-semibold text-white">
+                                    <CheckCircleIcon className="h-3 w-3" strokeWidth={2.4} />
+                                    Available
+                                </span>
+                                <span className="inline-flex items-center rounded bg-amber-400 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-black">
+                                    {bike.demo_expires_at ? 'DEMO · 15m' : 'DEMO'}
+                                </span>
+                            </div>
 
                             <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded bg-black/70 px-2 py-0.5 text-[10px] font-medium text-white">
                                 <CameraIcon className="h-3 w-3" />
@@ -228,6 +233,19 @@ export default function BikeDetailsModal({ bike, onClose }) {
                                     <span className="truncate">See all vehicles of {bike.company.name}</span>
                                     <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#ff2d3f]" />
                                 </Link>
+                            )}
+                        </div>
+
+                        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+                            <span className="mr-1.5 inline-block rounded bg-amber-400 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-black">
+                                Demo
+                            </span>
+                            <span className="font-semibold">Not a real listing</span> — sample vehicle &amp; finance
+                            data for demonstration only.
+                            {bike.demo_expires_at && (
+                                <span className="mt-1 block text-[11px] text-amber-300/90">
+                                    Added in live demo — auto-removes from the store 15 minutes after creation.
+                                </span>
                             )}
                         </div>
 

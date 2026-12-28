@@ -208,7 +208,7 @@ export default function PartnerDashboard() {
                 <div>
                     <h2 className="text-lg font-extrabold text-white">Listed vehicles</h2>
                     <p className="mt-0.5 text-[11px] text-slate-400">
-                        Live vehicles appear on the UsedBike website. Sold and expired vehicles hide themselves.
+                        Demo mode: newly added vehicles stay live in the store for 15 minutes so each client can preview them.
                     </p>
                 </div>
 

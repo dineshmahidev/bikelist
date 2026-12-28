@@ -20,6 +20,8 @@ class VehicleController extends Controller
     /** Vehicles of the signed-in company only. */
     public function index(Request $request): JsonResponse
     {
+        Vehicle::purgeExpiredDemo();
+
         $vehicles = $this->companyOf($request)->vehicles()
             ->orderByDesc('id')
             ->get();
@@ -57,6 +59,7 @@ class VehicleController extends Controller
             'images' => $photos ?: null,
             'status' => $data['status'] ?? Vehicle::STATUS_ACTIVE,
             'expires_at' => $data['expires_at'] ?? now()->addDays(60)->toDateString(),
+            'demo_expires_at' => now()->addMinutes(15),
         ]);
 
         $vehicle->load('company');

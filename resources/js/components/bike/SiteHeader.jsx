@@ -112,6 +112,12 @@ export default function SiteHeader() {
 
     return (
         <header className="sticky top-0 z-40 border-b border-white/10 bg-[#08080a]/95 backdrop-blur">
+            <div className="border-b border-amber-500/25 bg-amber-500/10 px-4 py-1.5 text-center text-[11px] font-medium text-amber-200">
+                <span className="mr-1.5 inline-block rounded bg-amber-400 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-black">
+                    Demo
+                </span>
+                Sample demo data only — these are not real listings for sale.
+            </div>
             <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-6 px-4 sm:px-6 lg:h-[74px]">
                 <Logo />
 

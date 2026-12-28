@@ -34,14 +34,23 @@ export default function BikeCard({ bike, onView, onEnquire, compact = false }) {
                     className={`w-full object-cover ${compact ? 'h-28' : 'h-40 lg:h-48'}`}
                 />
 
-                <span
-                    className={`absolute left-2 top-2 inline-flex items-center gap-1 rounded bg-[#16a34a] px-1.5 py-0.5 font-semibold text-white ${
-                        compact ? 'text-[9px]' : 'text-[10px]'
-                    }`}
-                >
-                    <CheckCircleIcon className="h-3 w-3" strokeWidth={2.4} />
-                    Available
-                </span>
+                <div className="absolute left-2 top-2 flex flex-wrap items-center gap-1">
+                    <span
+                        className={`inline-flex items-center gap-1 rounded bg-[#16a34a] px-1.5 py-0.5 font-semibold text-white ${
+                            compact ? 'text-[9px]' : 'text-[10px]'
+                        }`}
+                    >
+                        <CheckCircleIcon className="h-3 w-3" strokeWidth={2.4} />
+                        Available
+                    </span>
+                    <span
+                        className={`inline-flex items-center rounded bg-amber-400 px-1.5 py-0.5 font-extrabold uppercase tracking-wider text-black ${
+                            compact ? 'text-[9px]' : 'text-[10px]'
+                        }`}
+                    >
+                        {bike.demo_expires_at ? 'DEMO · 15m' : 'DEMO'}
+                    </span>
+                </div>
 
                 <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded bg-black/70 px-1.5 py-0.5 text-[10px] font-medium text-white">
                     <CameraIcon className="h-3 w-3" />
