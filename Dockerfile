@@ -63,7 +63,7 @@ COPY --from=dependencies --chown=www-data:www-data /app /app
 COPY --from=frontend --chown=www-data:www-data /app/public/build ./public/build
 COPY --chown=www-data:www-data Caddyfile /etc/frankenphp/Caddyfile
 
-RUN setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/frankenphp \
+RUN (setcap -r /usr/local/bin/frankenphp || true) \
     && chown -R www-data:www-data /config/caddy /data/caddy
 
 # Runtime configuration. Vercel injects the deployment's environment variables
