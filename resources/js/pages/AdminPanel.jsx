@@ -178,7 +178,7 @@ export default function AdminPanel() {
 
                         <div className="grid grid-cols-2 gap-3">
                             <Field label="Phone" error={errors.phone}>
-                                <input required value={form.phone} onChange={set('phone')} className={inputClass} placeholder="9944477818" />
+                                <input required value={form.phone} onChange={set('phone')} className={inputClass} placeholder="9000000000" />
                             </Field>
 
                             <Field label="City" error={errors.city}>

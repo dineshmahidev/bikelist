@@ -4,7 +4,7 @@ import { ArrowRightIcon, CalculatorIcon, CheckIcon, WhatsAppIcon } from './icons
 const perks = ['Low Interest Rates', 'Quick Approval', 'Flexible EMI Plans'];
 
 const whatsappLink =
-    'https://wa.me/919944477818?text=Hi%2C%20I%20want%20to%20apply%20for%20bike%20finance.';
+    'https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20apply%20for%20bike%20finance.';
 
 export default function FinancePanel({ className = '' }) {
     return (

@@ -20,7 +20,7 @@ import {
     WhatsAppIcon,
 } from '../components/bike/icons.jsx';
 
-const fallbackNumber = '919944477818';
+const fallbackNumber = '919000000000';
 
 const waNumber = (phone) => {
     const digits = (phone ?? '').replace(/\D/g, '');

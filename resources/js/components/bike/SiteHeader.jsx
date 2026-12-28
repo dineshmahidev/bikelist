@@ -20,7 +20,7 @@ const browseMenu = [
 ];
 
 const whatsappLink =
-    'https://wa.me/919944477818?text=Hi%2C%20I%20want%20to%20know%20more%20about%20a%20used%20bike.';
+    'https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20know%20more%20about%20a%20used%20bike.';
 
 /** Follows the address hash so the open screen keeps its highlight. */
 function useActiveHash() {
@@ -174,9 +174,9 @@ export default function SiteHeader() {
                     <Link to="/partner/login" className="text-sm font-medium text-slate-300 transition hover:text-white">
                         Partner Login
                     </Link>
-                    <a href="tel:+919944477818" className="flex items-center gap-2 text-sm font-semibold text-white">
+                    <a href="tel:+919000000000" className="flex items-center gap-2 text-sm font-semibold text-white">
                         <PhoneIcon className="h-4 w-4 text-[#ff2d3f]" />
-                        +91 99444 77818
+                        +91 90000 00000
                     </a>
                     <a
                         href={whatsappLink}
@@ -264,11 +264,11 @@ export default function SiteHeader() {
                         </li>
                         <li>
                             <a
-                                href="tel:+919944477818"
+                                href="tel:+919000000000"
                                 className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-white"
                             >
                                 <PhoneIcon className="h-4 w-4 text-[#ff2d3f]" />
-                                +91 99444 77818
+                                +91 90000 00000
                             </a>
                         </li>
                     </ul>

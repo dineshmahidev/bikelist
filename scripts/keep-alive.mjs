@@ -6,7 +6,7 @@ const URLS = [
   'https://bikelist.onrender.com/up',
   'https://financepro-api-2ofw.onrender.com/api/health',
 ];
-const INTERVAL_MS = 12 * 60 * 1000;
+const INTERVAL_MS = 8 * 60 * 1000;
 
 async function pingAll() {
   for (const url of URLS) {

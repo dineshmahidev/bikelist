@@ -18,7 +18,7 @@ const PAGE_SIZE = 6;
 
 const emptyFilters = { brand: '', fuels: [], price: '', year: '', location: '', type: '' };
 
-const fallbackNumber = '919944477818';
+const fallbackNumber = '919000000000';
 
 /** WhatsApp number of the finance company that posted the listing. */
 const waNumber = (bike) => {

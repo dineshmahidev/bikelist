@@ -15,7 +15,7 @@ import {
 } from './icons.jsx';
 
 const whatsappLink =
-    'https://wa.me/919944477818?text=Hi%2C%20I%20want%20to%20apply%20for%20bike%20finance.';
+    'https://wa.me/919000000000?text=Hi%2C%20I%20want%20to%20apply%20for%20bike%20finance.';
 
 const steps = [
     { title: 'Pick your bike', text: 'Browse verified bikes and note the price.', Icon: TagIcon },
@@ -85,11 +85,11 @@ export function FinanceSection() {
                                 Apply for Finance
                             </a>
                             <a
-                                href="tel:+919944477818"
+                                href="tel:+919000000000"
                                 className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2.5 text-xs font-bold text-white transition hover:border-white/40"
                             >
                                 <PhoneIcon className="h-4 w-4 text-[#ff2d3f]" />
-                                +91 99444 77818
+                                +91 90000 00000
                             </a>
                         </div>
                     </div>
@@ -210,14 +210,14 @@ export function ContactSection() {
 
                 <div className="mt-6 grid gap-4 sm:grid-cols-3">
                     <a
-                        href="tel:+919944477818"
+                        href="tel:+919000000000"
                         className="rounded-xl border border-white/10 bg-[#131317] p-4 transition hover:border-white/25"
                     >
                         <span className="grid h-9 w-9 place-items-center rounded-full bg-[#ff2d3f]/15 text-[#ff2d3f]">
                             <PhoneIcon className="h-4 w-4" />
                         </span>
                         <h3 className="mt-3 text-sm font-bold text-white">Call us</h3>
-                        <p className="mt-1 text-xs text-slate-400">+91 99444 77818</p>
+                        <p className="mt-1 text-xs text-slate-400">+91 90000 00000</p>
                         <p className="mt-1 text-[11px] text-slate-500">Monday to Saturday, 9 am to 7 pm</p>
                     </a>
 

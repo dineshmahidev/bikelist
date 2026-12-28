@@ -32,7 +32,7 @@ const waNumber = (bike) => {
 
     if (digits.length === 10) return `91${digits}`;
 
-    return digits || '919944477818';
+    return digits || '919000000000';
 };
 
 /**

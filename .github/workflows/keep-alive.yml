@@ -2,9 +2,10 @@ name: Keep Render Services Awake
 
 on:
   schedule:
-    # Every 12 minutes during daytime demo hours (04:00-15:59 UTC = 09:30-21:29 IST)
-    # Keeps both services within Render's 750 free instance hours/month (~720 hrs total).
-    - cron: '*/12 4-15 * * *'
+    # Every 8 minutes during daytime demo hours (04:00-15:59 UTC = 09:30-21:29 IST)
+    # Tighter than Render's 15-min idle timeout even with GitHub Actions cron jitter,
+    # while keeping combined free usage under 750 hours/month (~720 hrs total).
+    - cron: '*/8 4-15 * * *'
   workflow_dispatch:
 
 jobs:

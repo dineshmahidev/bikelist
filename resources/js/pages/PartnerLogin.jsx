@@ -153,8 +153,8 @@ export default function PartnerLogin() {
 
                     <p className="mt-5 text-center text-xs text-slate-500">
                         Need an account? Contact UsedBike —{' '}
-                        <a href="tel:+919944477818" className="font-semibold text-[#ff2d3f]">
-                            +91 99444 77818
+                        <a href="tel:+919000000000" className="font-semibold text-[#ff2d3f]">
+                            +91 90000 00000
                         </a>
                     </p>
 

@@ -52,7 +52,7 @@ class MarketplaceSeeder extends Seeder
             [
                 'name' => 'Sri Balaji Two Wheeler Finance',
                 'contact_person' => 'Balaji R',
-                'phone' => '9944477818',
+                'phone' => '9000000000',
                 'email' => 'partner@usedbike.local',
                 'city' => 'Chennai',
                 'is_active' => true,
@@ -66,7 +66,7 @@ class MarketplaceSeeder extends Seeder
                 'password' => 'Partner@123',
                 'role' => User::ROLE_COMPANY,
                 'company_id' => $company->id,
-                'phone' => '9944477818',
+                'phone' => '9000000000',
             ],
         );
 
@@ -75,7 +75,7 @@ class MarketplaceSeeder extends Seeder
             [
                 'name' => 'Chennai Auto Finance',
                 'contact_person' => 'Priya S',
-                'phone' => '9840012345',
+                'phone' => '9000000000',
                 'email' => 'chennai@usedbike.local',
                 'city' => 'Chennai',
                 'is_active' => true,
