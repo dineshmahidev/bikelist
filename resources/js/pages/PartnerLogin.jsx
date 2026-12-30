@@ -132,18 +132,22 @@ export default function PartnerLogin() {
                             <button
                                 type="button"
                                 onClick={() => fillDemo('partner@usedbike.local', 'Partner@123')}
-                                className="flex items-center justify-between rounded-lg border border-white/10 bg-black/30 px-2.5 py-1.5 text-left text-[11px] text-slate-200 transition hover:border-amber-400/50"
+                                className="flex flex-wrap items-center justify-between gap-1 rounded-lg border border-white/10 bg-black/30 px-2.5 py-1.5 text-left text-[11px] text-slate-200 transition hover:border-amber-400/50"
                             >
                                 <span className="font-semibold">Partner</span>
-                                <span className="font-mono text-slate-400">partner@usedbike.local / Partner@123</span>
+                                <span className="break-all font-mono text-[10px] text-slate-400 sm:text-[11px]">
+                                    partner@usedbike.local / Partner@123
+                                </span>
                             </button>
                             <button
                                 type="button"
                                 onClick={() => fillDemo('admin@usedbike.local', 'Admin@123')}
-                                className="flex items-center justify-between rounded-lg border border-white/10 bg-black/30 px-2.5 py-1.5 text-left text-[11px] text-slate-200 transition hover:border-amber-400/50"
+                                className="flex flex-wrap items-center justify-between gap-1 rounded-lg border border-white/10 bg-black/30 px-2.5 py-1.5 text-left text-[11px] text-slate-200 transition hover:border-amber-400/50"
                             >
                                 <span className="font-semibold">Admin</span>
-                                <span className="font-mono text-slate-400">admin@usedbike.local / Admin@123</span>
+                                <span className="break-all font-mono text-[10px] text-slate-400 sm:text-[11px]">
+                                    admin@usedbike.local / Admin@123
+                                </span>
                             </button>
                         </div>
                         <p className="mt-2 text-[11px] text-amber-200/80">

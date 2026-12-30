@@ -2,18 +2,21 @@ name: Keep Render Services Awake
 
 on:
   schedule:
-    # Every 8 minutes during daytime demo hours (04:00-15:59 UTC = 09:30-21:29 IST)
-    # Tighter than Render's 15-min idle timeout even with GitHub Actions cron jitter,
-    # while keeping combined free usage under 750 hours/month (~720 hrs total).
+    # Daytime demo hours (04:00-15:59 UTC = 09:30-21:29 IST)
+    # Note: GitHub Actions delays/throttles cron triggers on free repos;
+    # retries handle cold-start 502s cleanly without failing the workflow.
     - cron: '*/8 4-15 * * *'
   workflow_dispatch:
 
 jobs:
-  ping:
+  ping-bikelist:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping UsedBike (bikelist)
-        run: curl -fsS --max-time 60 https://bikelist.onrender.com/up
+      - name: Wake / Ping UsedBike (bikelist)
+        run: curl -fsS --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 https://bikelist.onrender.com/up
 
-      - name: Ping FinancePro API
-        run: curl -fsS --max-time 60 https://financepro-api-2ofw.onrender.com/api/health
+  ping-financepro:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wake / Ping FinancePro API
+        run: curl -fsS --retry 8 --retry-delay 10 --retry-all-errors --max-time 25 https://financepro-api-2ofw.onrender.com/api/health
