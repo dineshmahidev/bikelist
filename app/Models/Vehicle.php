@@ -165,6 +165,7 @@ class Vehicle extends Model
     {
         return [
             'id' => $this->id,
+            'serial' => 'UB-'.str_pad((string) $this->id, 5, '0', STR_PAD_LEFT),
             'name' => $this->name,
             'brand' => $this->brand,
             'year' => $this->year,
@@ -196,6 +197,7 @@ class Vehicle extends Model
                 'slug' => $this->company->slug,
                 'phone' => $this->company->phone,
                 'city' => $this->company->city,
+                'contact_person' => $this->company->contact_person,
             ] : null,
         ];
     }

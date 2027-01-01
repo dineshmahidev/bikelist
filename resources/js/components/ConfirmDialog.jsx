@@ -44,7 +44,7 @@ export default function ConfirmDialog({ product, deleting, onClose, onConfirm })
                         <h2 id="confirm-title" className="text-base font-semibold text-slate-900">
                             Delete this product?
                         </h2>
-                        <p className="mt-1.5 text-sm text-slate-500">
+                        <p className="mt-1.5 text-sm text-[#8a8171]">
                             <span className="font-medium text-slate-700">{product.name}</span> will be
                             permanently removed from the catalogue. This action cannot be undone.
                         </p>
@@ -54,7 +54,7 @@ export default function ConfirmDialog({ product, deleting, onClose, onConfirm })
                         onClick={onClose}
                         disabled={deleting}
                         aria-label="Cancel"
-                        className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+                        className="rounded-lg p-1.5 text-[#71717a] transition hover:bg-slate-100 hover:text-[#b8ae97]"
                     >
                         <XIcon className="h-5 w-5" />
                     </button>
@@ -65,7 +65,7 @@ export default function ConfirmDialog({ product, deleting, onClose, onConfirm })
                         type="button"
                         onClick={onClose}
                         disabled={deleting}
-                        className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-50 disabled:opacity-50"
+                        className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-[#b8ae97] transition hover:bg-slate-50 disabled:opacity-50"
                     >
                         Cancel
                     </button>
@@ -73,7 +73,7 @@ export default function ConfirmDialog({ product, deleting, onClose, onConfirm })
                         type="button"
                         onClick={() => onConfirm(product)}
                         disabled={deleting}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-rose-600/30 transition hover:bg-rose-500 disabled:cursor-not-allowed disabled:opacity-60"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-semibold text-[#1a1a1a] shadow-sm shadow-rose-600/30 transition hover:bg-rose-500 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         {deleting && <span className="spinner h-4 w-4" aria-hidden="true" />}
                         {deleting ? 'Deleting…' : 'Delete product'}

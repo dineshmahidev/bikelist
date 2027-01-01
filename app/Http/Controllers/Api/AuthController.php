@@ -34,7 +34,7 @@ class AuthController extends Controller
             $this->logout($request);
 
             throw ValidationException::withMessages([
-                'email' => 'This company account is paused. Please contact UsedBike.',
+                'email' => 'This company account is paused. Please contact 2nd Vehicle.',
             ]);
         }
 

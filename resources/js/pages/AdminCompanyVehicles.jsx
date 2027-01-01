@@ -21,10 +21,10 @@ const listingState = (vehicle) => {
 };
 
 const stateStyle = {
-    live: ['Live', 'bg-[#04351c] text-[#3fd07a]'],
-    hidden: ['Hidden', 'bg-white/10 text-slate-200'],
-    sold: ['Sold', 'bg-[#3a2a05] text-[#ffc24a]'],
-    expired: ['Expired', 'bg-white/10 text-slate-400'],
+    live: ['Live', 'bg-[#04351c] text-[#15803d]'],
+    hidden: ['Hidden', 'bg-black/[0.07] text-[#27272a]'],
+    sold: ['Sold', 'bg-[#3a2a05] text-[#a16207]'],
+    expired: ['Expired', 'bg-black/[0.07] text-[#71717a]'],
 };
 
 const tabs = [
@@ -110,7 +110,7 @@ export default function AdminCompanyVehicles({ companyId }) {
     };
 
     if (loading || !ready) {
-        return <div className="grid min-h-screen place-items-center bg-[#08080a] text-sm text-slate-400">Loading…</div>;
+        return <div className="grid min-h-screen place-items-center bg-[#fffdf5] text-sm text-[#71717a]">Loading…</div>;
     }
 
     const shown = tab === 'all' ? vehicles : vehicles.filter((vehicle) => listingState(vehicle) === tab);
@@ -120,13 +120,13 @@ export default function AdminCompanyVehicles({ companyId }) {
         <PortalShell subtitle="Admin console" user={user} onSignOut={onSignOut}>
             <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <Link to="/admin" className="text-xs font-semibold text-slate-400 hover:text-white">← Back to companies</Link>
-                    <h1 className="mt-1 text-xl font-extrabold text-white">{company?.name ?? 'Company'} vehicles</h1>
-                    <p className="mt-0.5 text-xs text-slate-400">Manage vehicles for this finance company.</p>
+                    <Link to="/admin" className="text-xs font-semibold text-[#71717a] hover:text-[#1a1a1a]">← Back to companies</Link>
+                    <h1 className="mt-1 text-xl font-extrabold text-[#1a1a1a]">{company?.name ?? 'Company'} vehicles</h1>
+                    <p className="mt-0.5 text-xs text-[#71717a]">Manage vehicles for this finance company.</p>
                 </div>
                 <Link
                     to={`/admin/companies/${companyId}/vehicles/new`}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#ff2d3f] px-4 py-2.5 text-sm font-bold text-white"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#ffc400] px-4 py-2.5 text-sm font-bold text-[#1a1a1a]"
                 >
                     <PlusIcon className="h-4 w-4" />
                     Add vehicle
@@ -146,7 +146,7 @@ export default function AdminCompanyVehicles({ companyId }) {
                         type="button"
                         onClick={() => setTab(item.key)}
                         className={`rounded-full px-3 py-1.5 text-[11px] font-semibold transition ${
-                            tab === item.key ? 'bg-[#ff2d3f] text-white' : 'border border-white/15 text-slate-300 hover:bg-white/5'
+                            tab === item.key ? 'bg-[#ffc400] text-[#1a1a1a]' : 'border border-black/15 text-[#3f3f46] hover:bg-black/[0.04]'
                         }`}
                     >
                         {item.label} ({countOf(item.key)})
@@ -162,42 +162,42 @@ export default function AdminCompanyVehicles({ companyId }) {
                         <article
                             key={vehicle.id}
                             onClick={() => setSelected(vehicle)}
-                            className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-white/10 bg-[#131317] transition hover:border-[#ff2d3f]/40"
+                            className="group flex cursor-pointer flex-col overflow-hidden rounded-xl border border-black/10 bg-white transition hover:border-[#f0b100]/40"
                         >
-                            <div className="relative h-40 overflow-hidden bg-[#0f0f13] sm:h-auto sm:aspect-[4/3]">
+                            <div className="relative h-40 overflow-hidden bg-[#fffdf5] sm:h-auto sm:aspect-[4/3]">
                                 <img src={vehicle.image || '/img/bike-placeholder.svg'} alt={vehicle.name} className="h-full w-full object-cover" />
                                 <span className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[10px] font-bold ${stateClass}`}>{stateLabel}</span>
                             </div>
                             <div className="flex flex-1 flex-col p-3">
-                                <h3 className="truncate text-sm font-bold text-white">{vehicle.name}</h3>
-                                <p className="mt-0.5 text-[11px] text-slate-400">{vehicle.brand} · {vehicle.year} · {numberFormat.format(vehicle.km)} km</p>
-                                <p className="mt-2 text-lg font-extrabold text-[#ff2d3f]">{money.format(vehicle.price)}</p>
+                                <h3 className="truncate text-sm font-bold text-[#1a1a1a]">{vehicle.name}</h3>
+                                <p className="mt-0.5 text-[11px] text-[#71717a]">{vehicle.brand} · {vehicle.year} · {numberFormat.format(vehicle.km)} km</p>
+                                <p className="mt-2 text-lg font-extrabold text-[#a16207]">{money.format(vehicle.price)}</p>
                                 <div className="mt-3 grid grid-cols-2 gap-1.5">
                                     <Link
                                         to={`/admin/companies/${companyId}/vehicles/${vehicle.id}/edit`}
                                         onClick={(e) => e.stopPropagation()}
-                                        className="rounded-md bg-white/10 px-2 py-1.5 text-center text-[11px] font-semibold text-white transition hover:bg-white/20"
+                                        className="rounded-md bg-black/[0.07] px-2 py-1.5 text-center text-[11px] font-semibold text-[#1a1a1a] transition hover:bg-black/10"
                                     >
                                         Edit
                                     </Link>
                                     <button
                                         type="button"
                                         onClick={(e) => { e.stopPropagation(); markSold(vehicle); }}
-                                        className="rounded-md border border-[#ffc24a]/50 px-2 py-1.5 text-[11px] font-semibold text-[#ffc24a] transition hover:bg-[#ffc24a]/10"
+                                        className="rounded-md border border-[#ffc24a]/50 px-2 py-1.5 text-[11px] font-semibold text-[#a16207] transition hover:bg-[#ffc24a]/10"
                                     >
                                         {vehicle.is_sold ? 'Mark available' : 'Mark sold'}
                                     </button>
                                     <button
                                         type="button"
                                         onClick={(e) => { e.stopPropagation(); toggleStatus(vehicle); }}
-                                        className="rounded-md border border-white/20 px-2 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:bg-white/5"
+                                        className="rounded-md border border-black/15 px-2 py-1.5 text-[11px] font-semibold text-[#27272a] transition hover:bg-black/[0.04]"
                                     >
                                         {vehicle.status === 'hidden' ? 'Show' : 'Hide'}
                                     </button>
                                     <button
                                         type="button"
                                         onClick={(e) => { e.stopPropagation(); remove(vehicle); }}
-                                        className="rounded-md border border-[#ff2d3f]/40 px-2 py-1.5 text-[11px] font-semibold text-[#ff6b78] transition hover:bg-[#ff2d3f]/10"
+                                        className="rounded-md border border-[#f0b100]/40 px-2 py-1.5 text-[11px] font-semibold text-[#b91c1c] transition hover:bg-[#ffc400]/30"
                                     >
                                         Delete
                                     </button>
@@ -209,7 +209,7 @@ export default function AdminCompanyVehicles({ companyId }) {
             </div>
 
             {shown.length === 0 && (
-                <p className="mt-4 text-center text-xs text-slate-500">No vehicles in this tab.</p>
+                <p className="mt-4 text-center text-xs text-[#8a8171]">No vehicles in this tab.</p>
             )}
 
             <BikeDetailsModal bike={selected} onClose={() => setSelected(null)} />

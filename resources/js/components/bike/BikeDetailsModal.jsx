@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { money } from '../../data/bikes.js';
+import { maskPhone, money, serialNo } from '../../data/bikes.js';
 import { Link } from '../../lib/router.jsx';
+import FinanceLogo from './FinanceLogo.jsx';
 import {
     ArrowRightIcon,
     CalendarIcon,
@@ -11,7 +12,9 @@ import {
     CloseIcon,
     FuelIcon,
     GaugeIcon,
+    HeadsetIcon,
     MapPinIcon,
+    PhoneIcon,
     ShieldCheckIcon,
     WhatsAppIcon,
 } from './icons.jsx';
@@ -71,7 +74,7 @@ export default function BikeDetailsModal({ bike, onClose }) {
     const total = images.length;
     const current = ((active % total) + total) % total;
     const enquire = `https://wa.me/${waNumber(bike)}?text=${encodeURIComponent(
-        `Hi, I am interested in the ${bike.name} (${bike.year}, ${kmFormat.format(bike.km)} km) listed at ${money.format(bike.price)} on UsedBike.`,
+        `Hi, I am interested in the ${bike.name} (${bike.year}, ${kmFormat.format(bike.km)} km) listed at ${money.format(bike.price)} on 2nd Vehicle.`,
     )}`;
 
     return (
@@ -79,28 +82,29 @@ export default function BikeDetailsModal({ bike, onClose }) {
             role="dialog"
             aria-modal="true"
             aria-label={bike.name}
-            className="fixed inset-0 z-50 flex h-full w-full flex-col bg-[#08080a]"
+            className="fixed inset-0 z-50 flex h-full w-full flex-col bg-[#fffdf5]"
         >
             {/* Full-width top bar */}
-            <header className="flex shrink-0 items-center gap-3 border-b border-white/10 bg-[#0b0b0e] px-3 py-3 sm:px-6">
+            <header className="flex shrink-0 items-center gap-3 border-b border-black/10 bg-white px-3 py-3 sm:px-6">
                 <button
                     type="button"
                     onClick={onClose}
                     aria-label="Close details"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-white/40"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-black/15 px-3 py-2 text-xs font-semibold text-[#27272a] transition hover:border-black/30"
                 >
                     <CloseIcon className="h-4 w-4" />
                     <span className="hidden sm:inline">Back to listings</span>
                 </button>
 
                 <div className="min-w-0">
-                    <h1 className="truncate text-sm font-bold text-white sm:text-base">{bike.name}</h1>
-                    <p className="truncate text-[11px] text-slate-400">
-                        {bike.brand} · {bike.type === 'car' ? 'Car' : 'Bike'} · {bike.location || 'Tamil Nadu'}
+                    <h1 className="truncate text-sm font-bold text-[#1a1a1a] sm:text-base">{bike.name}</h1>
+                    <p className="truncate text-[11px] text-[#71717a]">
+                        {serialNo(bike)} · {bike.brand} · {bike.type === 'car' ? 'Car' : 'Bike'} ·{' '}
+                        {bike.location || 'Tamil Nadu'}
                     </p>
                 </div>
 
-                <p className="ml-auto shrink-0 text-lg font-extrabold text-[#ff2d3f] sm:text-xl">
+                <p className="ml-auto shrink-0 text-lg font-extrabold text-[#a16207] sm:text-xl">
                     {money.format(bike.price)}
                 </p>
 
@@ -108,7 +112,7 @@ export default function BikeDetailsModal({ bike, onClose }) {
                     href={enquire}
                     target="_blank"
                     rel="noreferrer"
-                    className="hidden shrink-0 items-center gap-1.5 rounded-lg bg-[#ff2d3f] px-4 py-2.5 text-xs font-bold text-white transition hover:bg-[#e11d2e] sm:inline-flex"
+                    className="hidden shrink-0 items-center gap-1.5 rounded-lg bg-[#ffc400] px-4 py-2.5 text-xs font-bold text-[#1a1a1a] transition hover:bg-[#eab000] sm:inline-flex"
                 >
                     <WhatsAppIcon className="h-4 w-4" />
                     Enquire
@@ -119,7 +123,7 @@ export default function BikeDetailsModal({ bike, onClose }) {
                 <div className="mx-auto grid max-w-[1440px] gap-4 px-3 pb-6 pt-3 sm:gap-5 sm:px-6 sm:py-4 lg:grid-cols-[1.55fr_1fr]">
                     {/* Gallery */}
                     <div>
-                        <div className="relative overflow-hidden rounded-xl border border-white/10 bg-[#0f0f13]">
+                        <div className="relative overflow-hidden rounded-xl border border-black/10 bg-[#fffdf5]">
                             <img
                                 src={images[current]}
                                 alt={`${bike.name} photo ${current + 1}`}
@@ -127,10 +131,6 @@ export default function BikeDetailsModal({ bike, onClose }) {
                             />
 
                             <div className="absolute left-3 top-3 flex flex-wrap items-center gap-1.5">
-                                <span className="inline-flex items-center gap-1 rounded bg-[#16a34a] px-2 py-0.5 text-[10px] font-semibold text-white">
-                                    <CheckCircleIcon className="h-3 w-3" strokeWidth={2.4} />
-                                    Available
-                                </span>
                                 <span className="inline-flex items-center rounded bg-amber-400 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-black">
                                     {bike.demo_expires_at ? 'DEMO · 15m' : 'DEMO'}
                                 </span>
@@ -173,8 +173,8 @@ export default function BikeDetailsModal({ bike, onClose }) {
                                         aria-label={`Photo ${index + 1}`}
                                         className={`h-16 w-24 shrink-0 overflow-hidden rounded-lg border-2 transition sm:h-16 sm:w-24 ${
                                             index === current
-                                                ? 'border-[#ff2d3f]'
-                                                : 'border-white/10 opacity-60 hover:opacity-100'
+                                                ? 'border-[#f0b100]'
+                                                : 'border-black/10 opacity-60 hover:opacity-100'
                                         }`}
                                     >
                                         <img src={url} alt="" className="h-full w-full object-cover" />
@@ -186,73 +186,216 @@ export default function BikeDetailsModal({ bike, onClose }) {
 
                     {/* Details */}
                     <div className="space-y-3">
-                        <div className="rounded-xl border border-white/10 bg-[#131317] p-3 sm:p-4">
+                        <div className="rounded-xl border border-black/10 bg-white p-3 sm:p-4">
                             {/* The top bar already shows the name and price on a phone. */}
                             <div className="hidden flex-wrap items-start justify-between gap-2 sm:flex">
                                 <div>
-                                    <h2 className="text-lg font-bold text-white">{bike.name}</h2>
-                                    <p className="mt-0.5 text-xs text-slate-400">{bike.brand}</p>
+                                    <h2 className="text-lg font-bold text-[#1a1a1a]">{bike.name}</h2>
+                                    <p className="mt-0.5 text-xs text-[#71717a]">{bike.brand}</p>
                                 </div>
-                                <p className="text-xl font-extrabold text-[#ff2d3f]">{money.format(bike.price)}</p>
+                                <p className="text-xl font-extrabold text-[#a16207]">{money.format(bike.price)}</p>
                             </div>
+
+                            <p className="mb-2 inline-flex items-center gap-1.5 rounded-md bg-black/[0.04] px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#71717a] sm:mb-3">
+                                Serial No:{' '}
+                                <span className="text-[#1a1a1a]">{serialNo(bike)}</span>
+                            </p>
 
                             <div className="grid grid-cols-2 gap-2 sm:mt-4">
                                 {specs(bike).map(({ label, value, Icon }) => (
-                                    <div key={label} className="rounded-lg border border-white/10 bg-[#0f0f13] p-2.5">
-                                        <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-slate-500">
+                                    <div key={label} className="rounded-lg border border-black/10 bg-[#fffdf5] p-2.5">
+                                        <p className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-[#8a8171]">
                                             <Icon className="h-3 w-3" />
                                             {label}
                                         </p>
-                                        <p className="mt-1 text-sm font-semibold text-white">{value}</p>
+                                        <p className="mt-1 text-sm font-semibold text-[#1a1a1a]">{value}</p>
                                     </div>
                                 ))}
                             </div>
                         </div>
 
-                        <div className="rounded-xl border border-[#ff2d3f]/30 bg-[#170b0e] p-4">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                                <p className="text-xs font-bold text-white">
-                                    Finance from {bike.company?.name ?? 'UsedBike'}
-                                </p>
-                                <p className="text-base font-extrabold text-[#3fd07a]">
-                                    {money.format(bike.emi || 0)}
-                                    <span className="text-[10px] font-medium text-slate-400"> / month</span>
-                                </p>
-                            </div>
-                            <p className="mt-1 text-[11px] text-slate-300">
-                                {bike.interest_rate}% interest per year · {bike.tenure_months} months
-                                {bike.down_payment ? ` · Down payment ${money.format(bike.down_payment)}` : ''}
-                            </p>
+                        {/* Finance company banner */}
+                        <div className="relative overflow-hidden rounded-2xl border border-[#f0b100]/35 bg-gradient-to-br from-[#fff3c4] via-[#fffdf5] to-white p-4 sm:p-5">
+                            <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-[#ffc400]/40 blur-3xl" />
+                            <div className="pointer-events-none absolute -bottom-20 -left-10 h-44 w-44 rounded-full bg-amber-500/10 blur-3xl" />
+                            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#eab000] to-transparent" />
 
-                            {bike.company?.slug && (
-                                <Link
-                                    to={`/store/${bike.company.slug}`}
-                                    onClick={onClose}
-                                    className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-white/15 px-3 py-2 text-[11px] font-semibold text-white transition hover:border-white/40"
+                            <div className="relative">
+                                <div className="flex items-start justify-between gap-2">
+                                    <div className="flex min-w-0 items-center gap-3">
+                                        <FinanceLogo name={bike.company?.name ?? '2nd Vehicle Finance'} size="lg" />
+                                        <div className="min-w-0">
+                                            <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-[#92400e]">
+                                                Finance Partner
+                                            </p>
+                                            <p className="break-words text-sm font-extrabold leading-tight text-[#1a1a1a] sm:text-base">
+                                                {bike.company?.name ?? '2nd Vehicle Finance'}
+                                            </p>
+                                            <p className="mt-0.5 flex items-center gap-1 text-[10px] text-[#71717a]">
+                                                <ShieldCheckIcon className="h-3 w-3 text-[#15803d]" />
+                                                Verified finance company
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <span className="shrink-0 rounded-full border border-[#3fd07a]/40 bg-[#3fd07a]/10 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-[#166534]">
+                                        Easy EMI
+                                    </span>
+                                </div>
+
+                                <div className="mt-4 rounded-xl border border-black/10 bg-white/70 p-3">
+                                    <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#8a8171]">
+                                        Monthly EMI
+                                    </p>
+                                    <p className="mt-0.5 text-2xl font-black leading-none text-[#15803d] sm:text-3xl">
+                                        {money.format(bike.emi || 0)}
+                                        <span className="text-[11px] font-medium text-[#71717a]"> / month</span>
+                                    </p>
+
+                                    <div className="mt-3 grid grid-cols-3 gap-1.5 sm:gap-2">
+                                        <div className="min-w-0 rounded-lg bg-black/[0.04] px-2 py-1.5">
+                                            <p className="text-[8px] uppercase tracking-wide text-[#8a8171] sm:text-[9px]">
+                                                Interest
+                                            </p>
+                                            <p className="mt-0.5 break-words text-[11px] font-bold text-[#1a1a1a] sm:text-xs">
+                                                {bike.interest_rate}% p.a.
+                                            </p>
+                                        </div>
+                                        <div className="min-w-0 rounded-lg bg-black/[0.04] px-2 py-1.5">
+                                            <p className="text-[8px] uppercase tracking-wide text-[#8a8171] sm:text-[9px]">
+                                                Tenure
+                                            </p>
+                                            <p className="mt-0.5 break-words text-[11px] font-bold text-[#1a1a1a] sm:text-xs">
+                                                {bike.tenure_months} months
+                                            </p>
+                                        </div>
+                                        <div className="min-w-0 rounded-lg bg-black/[0.04] px-2 py-1.5">
+                                            <p className="text-[8px] uppercase tracking-wide text-[#8a8171] sm:text-[9px]">
+                                                Down payment
+                                            </p>
+                                            <p className="mt-0.5 break-words text-[11px] font-bold text-[#1a1a1a] sm:text-xs">
+                                                {bike.down_payment ? money.format(bike.down_payment) : '—'}
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <a
+                                    href={enquire}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="mt-3 flex items-center justify-center gap-1.5 rounded-lg bg-[#ffc400] px-4 py-2.5 text-xs font-bold text-[#1a1a1a] shadow-lg shadow-[#ffc400]/20 transition hover:bg-[#eab000]"
                                 >
-                                    <span className="truncate">See all vehicles of {bike.company.name}</span>
-                                    <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#ff2d3f]" />
-                                </Link>
-                            )}
+                                    <WhatsAppIcon className="h-4 w-4" />
+                                    Apply for Finance
+                                </a>
+
+                                {bike.company?.slug && (
+                                    <Link
+                                        to={`/store/${bike.company.slug}`}
+                                        onClick={onClose}
+                                        className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-black/15 px-3 py-2 text-[11px] font-semibold text-[#1a1a1a] transition hover:border-black/30"
+                                    >
+                                        <span className="truncate">
+                                            See all vehicles of {bike.company.name}
+                                        </span>
+                                        <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 text-[#a16207]" />
+                                    </Link>
+                                )}
+                            </div>
                         </div>
 
-                        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+                        {/* Enquiry details: town and contact, phone number stays masked */}
+                        <div className="rounded-xl border border-black/10 bg-white p-4">
+                            <h3 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide text-[#71717a]">
+                                <HeadsetIcon className="h-4 w-4 text-[#a16207]" />
+                                Enquiry Details
+                            </h3>
+
+                            <dl className="mt-3 space-y-1.5 text-xs">
+                                <div className="flex items-center justify-between gap-3">
+                                    <dt className="text-[#8a8171]">Finance company</dt>
+                                    <dd className="min-w-0 truncate text-right font-semibold text-[#1a1a1a]">
+                                        {bike.company?.name ?? '2nd Vehicle Finance'}
+                                    </dd>
+                                </div>
+                                <div className="flex items-center justify-between gap-3">
+                                    <dt className="text-[#8a8171]">Town / City</dt>
+                                    <dd className="text-right font-semibold text-[#1a1a1a]">
+                                        {bike.company?.city || bike.location || 'Tamil Nadu'}
+                                    </dd>
+                                </div>
+                                {bike.location && (
+                                    <div className="flex items-center justify-between gap-3">
+                                        <dt className="text-[#8a8171]">Vehicle location</dt>
+                                        <dd className="text-right font-semibold text-[#1a1a1a]">{bike.location}</dd>
+                                    </div>
+                                )}
+                                {bike.company?.contact_person && (
+                                    <div className="flex items-center justify-between gap-3">
+                                        <dt className="text-[#8a8171]">Contact person</dt>
+                                        <dd className="min-w-0 truncate text-right font-semibold text-[#1a1a1a]">
+                                            {bike.company.contact_person}
+                                        </dd>
+                                    </div>
+                                )}
+                                <div className="flex items-center justify-between gap-3">
+                                    <dt className="text-[#8a8171]">Phone</dt>
+                                    <dd className="text-right font-semibold tracking-wide text-[#1a1a1a]">
+                                        {maskPhone(bike.company?.phone)}
+                                        <span className="ml-1 text-[10px] font-medium text-[#8a8171]">
+                                            (full number hidden)
+                                        </span>
+                                    </dd>
+                                </div>
+                            </dl>
+
+                            <div className="mt-3 grid grid-cols-2 gap-2">
+                                <a
+                                    href={enquire}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#25d366] px-3 py-2 text-xs font-bold text-white transition hover:bg-[#1fb457]"
+                                >
+                                    <WhatsAppIcon className="h-4 w-4" />
+                                    Chat on WhatsApp
+                                </a>
+                                {bike.company?.phone ? (
+                                    <a
+                                        href={`tel:+${waNumber(bike)}`}
+                                        className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-black/15 px-3 py-2 text-xs font-bold text-[#1a1a1a] transition hover:border-black/30"
+                                    >
+                                        <PhoneIcon className="h-4 w-4 text-[#a16207]" />
+                                        Call
+                                    </a>
+                                ) : (
+                                    <button
+                                        type="button"
+                                        onClick={onClose}
+                                        className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-black/15 px-3 py-2 text-xs font-bold text-[#1a1a1a] transition hover:border-black/30"
+                                    >
+                                        Close
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+
+                        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-800">
                             <span className="mr-1.5 inline-block rounded bg-amber-400 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-black">
                                 Demo
                             </span>
                             <span className="font-semibold">Not a real listing</span> — sample vehicle &amp; finance
                             data for demonstration only.
                             {bike.demo_expires_at && (
-                                <span className="mt-1 block text-[11px] text-amber-300/90">
+                                <span className="mt-1 block text-[11px] text-amber-700/90">
                                     Added in live demo — auto-removes from the store 15 minutes after creation.
                                 </span>
                             )}
                         </div>
 
                         {bike.description && (
-                            <div className="rounded-xl border border-white/10 bg-[#131317] p-4">
-                                <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500">Note</h3>
-                                <p className="mt-1.5 text-xs leading-relaxed text-slate-300">{bike.description}</p>
+                            <div className="rounded-xl border border-black/10 bg-white p-4">
+                                <h3 className="text-xs font-bold uppercase tracking-wide text-[#8a8171]">Note</h3>
+                                <p className="mt-1.5 text-xs leading-relaxed text-[#3f3f46]">{bike.description}</p>
                             </div>
                         )}
 
@@ -260,7 +403,7 @@ export default function BikeDetailsModal({ bike, onClose }) {
                             <button
                                 type="button"
                                 onClick={onClose}
-                                className="rounded-lg border border-white/20 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:bg-white/5"
+                                className="rounded-lg border border-black/15 px-4 py-2.5 text-sm font-semibold text-[#27272a] transition hover:bg-black/[0.04]"
                             >
                                 Close
                             </button>
@@ -268,7 +411,7 @@ export default function BikeDetailsModal({ bike, onClose }) {
                                 href={enquire}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#ff2d3f] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#e11d2e]"
+                                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#ffc400] px-4 py-2.5 text-sm font-bold text-[#1a1a1a] transition hover:bg-[#eab000]"
                             >
                                 <WhatsAppIcon className="h-4 w-4" />
                                 Enquire Now
@@ -278,12 +421,12 @@ export default function BikeDetailsModal({ bike, onClose }) {
                 </div>
             </div>
 
-            {/* Mobile action bar */}
-            <div className="flex shrink-0 gap-2 border-t border-white/10 bg-[#0b0b0e] p-3 sm:hidden">
+            {/* Mobile action bar: close on the left, round WhatsApp button at the bottom-right */}
+            <div className="flex shrink-0 items-center gap-2 border-t border-black/10 bg-white px-3 py-2.5 sm:hidden">
                 <button
                     type="button"
                     onClick={onClose}
-                    className="flex-1 rounded-lg border border-white/20 px-4 py-2.5 text-sm font-semibold text-slate-200"
+                    className="flex-1 rounded-lg border border-black/15 px-4 py-2.5 text-sm font-semibold text-[#27272a]"
                 >
                     Close
                 </button>
@@ -291,10 +434,11 @@ export default function BikeDetailsModal({ bike, onClose }) {
                     href={enquire}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[#ff2d3f] px-4 py-2.5 text-sm font-bold text-white"
+                    aria-label="Chat on WhatsApp"
+                    title="Chat on WhatsApp"
+                    className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#25d366] text-white shadow-[0_6px_18px_rgba(37,211,102,0.45)] transition active:scale-95"
                 >
-                    <WhatsAppIcon className="h-4 w-4" />
-                    Enquire
+                    <WhatsAppIcon className="h-5 w-5" />
                 </a>
             </div>
         </div>

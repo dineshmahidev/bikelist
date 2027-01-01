@@ -13,7 +13,7 @@ const styles = {
     },
     info: {
         wrapper: 'border-slate-200 bg-white text-slate-800',
-        icon: 'text-slate-500',
+        icon: 'text-[#8a8171]',
         Icon: CheckCircleIcon,
     },
 };

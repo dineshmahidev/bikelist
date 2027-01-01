@@ -176,3 +176,18 @@ export const money = new Intl.NumberFormat('en-IN', {
     currency: 'INR',
     maximumFractionDigits: 0,
 });
+
+/** Serial number shown under every vehicle: UB-00012. */
+export const serialNo = (bike) => bike?.serial || `UB-${String(bike?.id ?? 0).padStart(5, '0')}`;
+
+/** Show the first digits of a phone number and hide the rest: 99444••••• */
+export const maskPhone = (phone) => {
+    const digits = String(phone ?? '').replace(/\D/g, '');
+
+    if (digits.length === 0) return 'Not shared';
+    if (digits.length <= 4) return '•'.repeat(digits.length);
+
+    const shown = digits.length > 10 ? digits.slice(-10) : digits;
+
+    return `${shown.slice(0, 5)}${'•'.repeat(shown.length - 5)}`;
+};

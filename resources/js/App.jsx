@@ -15,48 +15,56 @@ const adminCompanyVehicleNewMatch = (path) => path.match(/^\/admin\/companies\/(
 const adminCompanyVehicleEditMatch = (path) => path.match(/^\/admin\/companies\/(\d+)\/vehicles\/(\d+)\/edit$/);
 const storeMatch = (path) => path.match(/^\/store\/([\w-]+)$/);
 
+const categoryRoutes = {
+    '/cars': { category: 'cars', title: 'Cars — 2nd Vehicle' },
+    '/bikes': { category: 'bikes', title: 'Bikes — 2nd Vehicle' },
+    '/scooters': { category: 'scooters', title: 'Scooters — 2nd Vehicle' },
+    '/ev': { category: 'ev', title: 'EV Bikes — 2nd Vehicle' },
+};
+
 export default function App() {
     const path = useRoute();
 
-    let page = <Marketplace />;
-    let title = 'UsedBike — Verified Second Hand Bikes';
+    const categoryRoute = categoryRoutes[path];
+    let page = <Marketplace routeCategory={categoryRoute?.category ?? ''} />;
+    let title = categoryRoute?.title ?? '2nd Vehicle — Verified Second Hand Bikes';
 
     const edit = editMatch(path);
     const store = storeMatch(path);
 
     if (path === '/partner/login') {
         page = <PartnerLogin />;
-        title = 'Partner Sign In — UsedBike';
+        title = 'Partner Sign In — 2nd Vehicle';
     } else if (path === '/partner') {
         page = <PartnerDashboard />;
-        title = 'Company Store — UsedBike';
+        title = 'Company Store — 2nd Vehicle';
     } else if (path === '/partner/vehicles/new') {
         page = <PartnerVehiclePage />;
-        title = 'Add Vehicle — UsedBike';
+        title = 'Add Vehicle — 2nd Vehicle';
     } else if (edit) {
         page = <PartnerVehiclePage vehicleId={edit[1]} />;
-        title = 'Edit Vehicle — UsedBike';
+        title = 'Edit Vehicle — 2nd Vehicle';
     } else if (path.startsWith('/partner/')) {
         page = <PartnerDashboard />;
-        title = 'Company Store — UsedBike';
+        title = 'Company Store — 2nd Vehicle';
     } else if (path === '/admin') {
         page = <AdminPanel />;
-        title = 'Admin — UsedBike';
+        title = 'Admin — 2nd Vehicle';
     } else if (adminCompanyVehicleNewMatch(path)) {
         const m = adminCompanyVehicleNewMatch(path);
         page = <AdminVehiclePage companyId={m[1]} />;
-        title = 'Add Vehicle — UsedBike';
+        title = 'Add Vehicle — 2nd Vehicle';
     } else if (adminCompanyVehicleEditMatch(path)) {
         const m = adminCompanyVehicleEditMatch(path);
         page = <AdminVehiclePage companyId={m[1]} vehicleId={m[2]} />;
-        title = 'Edit Vehicle — UsedBike';
+        title = 'Edit Vehicle — 2nd Vehicle';
     } else if (adminCompanyVehiclesMatch(path)) {
         const m = adminCompanyVehiclesMatch(path);
         page = <AdminCompanyVehicles companyId={m[1]} />;
-        title = 'Company Vehicles — UsedBike';
+        title = 'Company Vehicles — 2nd Vehicle';
     } else if (store) {
         page = <CompanyStore slug={store[1]} />;
-        title = 'Finance store — UsedBike';
+        title = 'Finance store — 2nd Vehicle';
     }
 
     useEffect(() => {

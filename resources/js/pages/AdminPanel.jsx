@@ -135,7 +135,7 @@ export default function AdminPanel() {
     };
 
     if (loading || !ready) {
-        return <div className="grid min-h-screen place-items-center bg-[#08080a] text-sm text-slate-400">Loading…</div>;
+        return <div className="grid min-h-screen place-items-center bg-[#fffdf5] text-sm text-[#71717a]">Loading…</div>;
     }
 
     const stats = [
@@ -146,24 +146,24 @@ export default function AdminPanel() {
 
     return (
         <PortalShell subtitle="Admin console" user={user} onSignOut={onSignOut}>
-            <h1 className="text-xl font-extrabold text-white">Finance company accounts</h1>
-            <p className="mt-0.5 text-xs text-slate-400">
+            <h1 className="text-xl font-extrabold text-[#1a1a1a]">Finance company accounts</h1>
+            <p className="mt-0.5 text-xs text-[#71717a]">
                 Register a company here. It receives one login. Only these accounts can post vehicles.
             </p>
 
             <div className="mt-5 grid grid-cols-3 gap-3">
                 {stats.map((stat) => (
-                    <div key={stat.label} className="rounded-xl border border-white/10 bg-[#131317] p-3.5">
-                        <p className="text-[11px] text-slate-400">{stat.label}</p>
-                        <p className="mt-1 text-xl font-extrabold text-white">{stat.value}</p>
+                    <div key={stat.label} className="rounded-xl border border-black/10 bg-white p-3.5">
+                        <p className="text-[11px] text-[#71717a]">{stat.label}</p>
+                        <p className="mt-1 text-xl font-extrabold text-[#1a1a1a]">{stat.value}</p>
                     </div>
                 ))}
             </div>
 
             <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,380px)_1fr]">
-                <form onSubmit={create} className="rounded-xl border border-white/10 bg-[#131317] p-4 sm:p-5">
-                    <h2 className="flex items-center gap-2 text-sm font-bold text-white">
-                        <BuildingIcon className="h-4 w-4 text-[#ff2d3f]" />
+                <form onSubmit={create} className="rounded-xl border border-black/10 bg-white p-4 sm:p-5">
+                    <h2 className="flex items-center gap-2 text-sm font-bold text-[#1a1a1a]">
+                        <BuildingIcon className="h-4 w-4 text-[#a16207]" />
                         Register a company
                     </h2>
 
@@ -218,10 +218,10 @@ export default function AdminPanel() {
                 </form>
 
                 <div>
-                    <h2 className="text-sm font-bold text-white">Registered companies</h2>
+                    <h2 className="text-sm font-bold text-[#1a1a1a]">Registered companies</h2>
 
                     {companies.length === 0 ? (
-                        <p className="mt-3 rounded-xl border border-white/10 bg-[#131317] px-5 py-10 text-center text-xs text-slate-400">
+                        <p className="mt-3 rounded-xl border border-black/10 bg-white px-5 py-10 text-center text-xs text-[#71717a]">
                             No companies yet.
                         </p>
                     ) : (
@@ -229,25 +229,25 @@ export default function AdminPanel() {
                             {companies.map((company) => (
                                 <li
                                     key={company.id}
-                                    className="flex flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-[#131317] p-3.5"
+                                    className="flex flex-wrap items-center gap-3 rounded-xl border border-black/10 bg-white p-3.5"
                                 >
                                     <div className="min-w-0 flex-1">
                                         <div className="flex flex-wrap items-center gap-2">
-                                            <p className="truncate text-sm font-bold text-white">{company.name}</p>
+                                            <p className="truncate text-sm font-bold text-[#1a1a1a]">{company.name}</p>
                                             <span
                                                 className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
                                                     company.is_active
-                                                        ? 'bg-[#04351c] text-[#3fd07a]'
-                                                        : 'bg-white/10 text-slate-300'
+                                                        ? 'bg-[#04351c] text-[#15803d]'
+                                                        : 'bg-black/[0.07] text-[#3f3f46]'
                                                 }`}
                                             >
                                                 {company.is_active ? 'Active' : 'Paused'}
                                             </span>
                                         </div>
-                                        <p className="mt-0.5 text-[11px] text-slate-400">
+                                        <p className="mt-0.5 text-[11px] text-[#71717a]">
                                             {company.city || '—'} · {company.phone} · {company.users?.[0]?.email}
                                         </p>
-                                        <p className="mt-1 text-[11px] text-slate-300">
+                                        <p className="mt-1 text-[11px] text-[#3f3f46]">
                                             {company.vehicles_count} vehicles · {company.active_vehicles_count} live
                                         </p>
                                     </div>
@@ -255,7 +255,7 @@ export default function AdminPanel() {
                                     <div className="flex flex-wrap gap-1.5">
                                         <Link
                                             to={`/admin/companies/${company.id}/vehicles`}
-                                            className="rounded-md border border-white/20 px-3 py-1.5 text-[11px] font-semibold text-slate-200 transition hover:bg-white/5"
+                                            className="rounded-md border border-black/15 px-3 py-1.5 text-[11px] font-semibold text-[#27272a] transition hover:bg-black/[0.04]"
                                         >
                                             Vehicles
                                         </Link>
@@ -276,7 +276,7 @@ export default function AdminPanel() {
                                         <GhostButton
                                             type="button"
                                             onClick={() => deleteCompany(company)}
-                                            className="px-3 py-1.5 text-[11px] text-[#ff6b78]"
+                                            className="px-3 py-1.5 text-[11px] text-[#b91c1c]"
                                         >
                                             Delete
                                         </GhostButton>
@@ -291,9 +291,9 @@ export default function AdminPanel() {
                 <div className="fixed inset-0 z-50 grid place-items-center bg-black/70 p-4">
                     <form
                         onSubmit={saveEdit}
-                        className="w-full max-w-lg rounded-2xl border border-white/10 bg-[#131317] p-5 sm:p-6"
+                        className="w-full max-w-lg rounded-2xl border border-black/10 bg-white p-5 sm:p-6"
                     >
-                        <h2 className="text-lg font-bold text-white">Edit company</h2>
+                        <h2 className="text-lg font-bold text-[#1a1a1a]">Edit company</h2>
                         <div className="mt-4 space-y-3">
                             <Field label="Company name">
                                 <input
@@ -345,7 +345,7 @@ export default function AdminPanel() {
                                     placeholder="••••••••"
                                 />
                             </Field>
-                            <label className="flex items-center gap-2 text-xs text-slate-300">
+                            <label className="flex items-center gap-2 text-xs text-[#3f3f46]">
                                 <input
                                     type="checkbox"
                                     checked={editForm.is_active}
@@ -359,7 +359,7 @@ export default function AdminPanel() {
                             <button
                                 type="button"
                                 onClick={() => setEditing(null)}
-                                className="flex-1 rounded-lg border border-white/20 px-4 py-2.5 text-sm font-semibold text-slate-200"
+                                className="flex-1 rounded-lg border border-black/15 px-4 py-2.5 text-sm font-semibold text-[#27272a]"
                             >
                                 Cancel
                             </button>

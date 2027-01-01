@@ -30,7 +30,7 @@ function Actions({ product, onEdit, onDelete, compact = false }) {
                 type="button"
                 onClick={() => onEdit(product)}
                 aria-label={`Edit ${product.name}`}
-                className="rounded-lg p-2 text-slate-400 transition hover:bg-indigo-50 hover:text-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
+                className="rounded-lg p-2 text-[#71717a] transition hover:bg-indigo-50 hover:text-indigo-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400"
             >
                 <PencilIcon className="h-4 w-4" />
             </button>
@@ -38,7 +38,7 @@ function Actions({ product, onEdit, onDelete, compact = false }) {
                 type="button"
                 onClick={() => onDelete(product)}
                 aria-label={`Delete ${product.name}`}
-                className="rounded-lg p-2 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
+                className="rounded-lg p-2 text-[#71717a] transition hover:bg-rose-50 hover:text-rose-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-400"
             >
                 <TrashIcon className="h-4 w-4" />
             </button>
@@ -76,13 +76,13 @@ function SkeletonRows() {
 function EmptyState({ filtered, onReset, onCreate }) {
     return (
         <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
-            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-slate-100 text-slate-400">
+            <span className="grid h-14 w-14 place-items-center rounded-2xl bg-slate-100 text-[#71717a]">
                 {filtered ? <SearchIcon className="h-6 w-6" /> : <InboxIcon className="h-6 w-6" />}
             </span>
             <h3 className="mt-4 text-base font-semibold text-slate-900">
                 {filtered ? 'No products match those filters' : 'No products yet'}
             </h3>
-            <p className="mt-1 max-w-sm text-sm text-slate-500">
+            <p className="mt-1 max-w-sm text-sm text-[#8a8171]">
                 {filtered
                     ? 'Try a different search term or clear the active filters.'
                     : 'Create your first product to get the demo rolling.'}
@@ -92,7 +92,7 @@ function EmptyState({ filtered, onReset, onCreate }) {
                     <button
                         type="button"
                         onClick={onReset}
-                        className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+                        className="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-[#b8ae97] transition hover:bg-slate-50"
                     >
                         Clear filters
                     </button>
@@ -100,7 +100,7 @@ function EmptyState({ filtered, onReset, onCreate }) {
                 <button
                     type="button"
                     onClick={onCreate}
-                    className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-500"
+                    className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-[#1a1a1a] transition hover:bg-indigo-500"
                 >
                     Add product
                 </button>
@@ -128,7 +128,7 @@ export default function ProductTable({
                 <button
                     type="button"
                     onClick={onRetry}
-                    className="mt-4 rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-rose-500"
+                    className="mt-4 rounded-xl bg-rose-600 px-4 py-2 text-sm font-semibold text-[#1a1a1a] transition hover:bg-rose-500"
                 >
                     Try again
                 </button>
@@ -145,19 +145,19 @@ export default function ProductTable({
                 <table className="w-full text-left">
                     <thead>
                         <tr className="border-b border-slate-200 bg-slate-50/80">
-                            <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                            <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wide text-[#8a8171]">
                                 Product
                             </th>
-                            <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                            <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wide text-[#8a8171]">
                                 Category
                             </th>
-                            <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                            <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wide text-[#8a8171]">
                                 Price
                             </th>
-                            <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                            <th className="px-5 py-3 text-xs font-semibold uppercase tracking-wide text-[#8a8171]">
                                 Status
                             </th>
-                            <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">
+                            <th className="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wide text-[#8a8171]">
                                 Actions
                             </th>
                         </tr>
@@ -172,12 +172,12 @@ export default function ProductTable({
                             >
                                 <td className="px-5 py-4 align-top">
                                     <p className="font-semibold text-slate-900">{product.name}</p>
-                                    <p className="mt-0.5 max-w-md truncate text-sm text-slate-500">
+                                    <p className="mt-0.5 max-w-md truncate text-sm text-[#8a8171]">
                                         {product.description || 'No description'}
                                     </p>
                                 </td>
                                 <td className="px-5 py-4 align-top">
-                                    <span className="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+                                    <span className="inline-flex rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-[#b8ae97]">
                                         {product.category}
                                     </span>
                                 </td>
@@ -211,11 +211,11 @@ export default function ProductTable({
                         <div className="flex items-start justify-between gap-3">
                             <div className="min-w-0">
                                 <p className="truncate font-semibold text-slate-900">{product.name}</p>
-                                <p className="mt-0.5 text-sm text-slate-500">{product.category}</p>
+                                <p className="mt-0.5 text-sm text-[#8a8171]">{product.category}</p>
                             </div>
                             <StatusPill status={product.status} />
                         </div>
-                        <p className="mt-2 line-clamp-2 text-sm text-slate-500">
+                        <p className="mt-2 line-clamp-2 text-sm text-[#8a8171]">
                             {product.description || 'No description'}
                         </p>
                         <div className="mt-3 flex items-center justify-between gap-3">

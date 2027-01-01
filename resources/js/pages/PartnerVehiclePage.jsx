@@ -39,14 +39,14 @@ export default function PartnerVehiclePage({ vehicleId = null }) {
     };
 
     if (loading || !ready) {
-        return <div className="grid min-h-screen place-items-center bg-[#08080a] text-sm text-slate-400">Loading…</div>;
+        return <div className="grid min-h-screen place-items-center bg-[#fffdf5] text-sm text-[#71717a]">Loading…</div>;
     }
 
     return (
         <PortalShell subtitle="Finance company portal" user={user} onSignOut={onSignOut}>
             <Link
                 to="/partner"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-slate-400 transition hover:text-white"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#71717a] transition hover:text-[#1a1a1a]"
             >
                 <ChevronLeftIcon className="h-4 w-4" />
                 Back to store
@@ -54,13 +54,13 @@ export default function PartnerVehiclePage({ vehicleId = null }) {
 
             <div className="mt-2 flex flex-wrap items-end justify-between gap-2">
                 <div>
-                    <h1 className="text-xl font-extrabold text-white">
+                    <h1 className="text-xl font-extrabold text-[#1a1a1a]">
                         {vehicleId ? 'Edit vehicle' : 'Add new vehicle'}
                     </h1>
-                    <p className="mt-0.5 text-xs text-slate-400">
+                    <p className="mt-0.5 text-xs text-[#71717a]">
                         {vehicleId
                             ? 'Change the details, photos or finance rate. The website updates at once.'
-                            : 'Add photos and details. The vehicle shows on the UsedBike website.'}
+                            : 'Add photos and details. The vehicle shows on the 2nd Vehicle website.'}
                     </p>
                 </div>
             </div>

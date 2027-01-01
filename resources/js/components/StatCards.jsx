@@ -28,7 +28,7 @@ export default function StatCards({ counts }) {
                     className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm shadow-slate-900/5"
                 >
                     <div className="flex items-center justify-between gap-3">
-                        <p className="text-sm font-medium text-slate-500">{label}</p>
+                        <p className="text-sm font-medium text-[#8a8171]">{label}</p>
                         <span className={`grid h-9 w-9 place-items-center rounded-xl ${tone}`}>
                             <Icon className="h-4.5 w-4.5" />
                         </span>
@@ -36,7 +36,7 @@ export default function StatCards({ counts }) {
                     <p className="mt-3 text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">
                         {key === 'archived' ? archived : key === 'active' ? active : total}
                     </p>
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-[#71717a]">
                         {key === 'total' ? `${share}% active right now` : 'across all categories'}
                     </p>
                 </div>
@@ -45,11 +45,11 @@ export default function StatCards({ counts }) {
             <div className="rounded-2xl border border-indigo-200/70 bg-gradient-to-br from-indigo-500 to-violet-600 p-5 shadow-md shadow-indigo-500/20">
                 <div className="flex items-center justify-between gap-3">
                     <p className="text-sm font-medium text-indigo-100">Inventory value</p>
-                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-white/15 text-white">
+                    <span className="grid h-9 w-9 place-items-center rounded-xl bg-black/10 text-[#1a1a1a]">
                         <RupeeIcon className="h-4.5 w-4.5" />
                     </span>
                 </div>
-                <p className="mt-3 text-3xl font-semibold tracking-tight text-white tabular-nums">
+                <p className="mt-3 text-3xl font-semibold tracking-tight text-[#1a1a1a] tabular-nums">
                     {money.format(value)}
                 </p>
                 <p className="mt-1 text-xs text-indigo-200">sum of all listed prices</p>

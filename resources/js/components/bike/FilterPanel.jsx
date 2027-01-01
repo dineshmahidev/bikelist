@@ -2,12 +2,12 @@ import { brands, fuels, priceRanges, years } from '../../data/bikes.js';
 import { ChevronDownIcon, SlidersIcon } from './icons.jsx';
 
 const selectClass =
-    'w-full appearance-none rounded-lg border border-white/10 bg-[#0f0f13] px-3 py-2.5 pr-8 text-sm text-slate-200 outline-none focus:border-[#ff2d3f]/60';
+    'w-full appearance-none rounded-lg border border-black/10 bg-[#fffdf5] px-3 py-2.5 pr-8 text-sm text-[#27272a] outline-none focus:border-[#f0b100]/60';
 
 function Field({ label, children }) {
     return (
         <div>
-            <p className="mb-1.5 text-xs font-semibold text-slate-300">{label}</p>
+            <p className="mb-1.5 text-xs font-semibold text-[#3f3f46]">{label}</p>
             {children}
         </div>
     );
@@ -18,6 +18,7 @@ export default function FilterPanel({
     onChange,
     onApply,
     onReset,
+    title = 'Filter Bikes',
     className = '',
     brandList = brands,
     yearList = years,
@@ -31,10 +32,10 @@ export default function FilterPanel({
     };
 
     return (
-        <div className={`overflow-hidden rounded-xl border border-white/10 bg-[#131317] ${className}`}>
-            <div className="flex items-center gap-2 bg-[#e11d2e] px-4 py-2.5 text-sm font-bold text-white">
+        <div className={`overflow-hidden rounded-xl border border-black/10 bg-white ${className}`}>
+            <div className="flex items-center gap-2 bg-[#eab000] px-4 py-2.5 text-sm font-bold text-[#1a1a1a]">
                 <SlidersIcon className="h-4 w-4" />
-                Filter Bikes
+                {title}
             </div>
 
             <div className="space-y-4 p-4">
@@ -52,7 +53,7 @@ export default function FilterPanel({
                                 </option>
                             ))}
                         </select>
-                        <ChevronDownIcon className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                        <ChevronDownIcon className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a8171]" />
                     </div>
                 </Field>
 
@@ -71,7 +72,7 @@ export default function FilterPanel({
                                 </option>
                             ))}
                         </select>
-                        <ChevronDownIcon className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                        <ChevronDownIcon className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a8171]" />
                     </div>
                 </Field>
 
@@ -79,12 +80,12 @@ export default function FilterPanel({
                     <ul className="space-y-2">
                         {fuels.map((fuel) => (
                             <li key={fuel}>
-                                <label className="flex cursor-pointer items-center gap-2.5 text-sm text-slate-300">
+                                <label className="flex cursor-pointer items-center gap-2.5 text-sm text-[#3f3f46]">
                                     <input
                                         type="checkbox"
                                         checked={filters.fuels.includes(fuel)}
                                         onChange={() => toggleFuel(fuel)}
-                                        className="h-4 w-4 shrink-0 rounded border-white/20 bg-[#0f0f13] accent-[#ff2d3f]"
+                                        className="h-4 w-4 shrink-0 rounded border-black/15 bg-[#fffdf5] accent-[#eab000]"
                                     />
                                     {fuel}
                                 </label>
@@ -108,14 +109,14 @@ export default function FilterPanel({
                                 </option>
                             ))}
                         </select>
-                        <ChevronDownIcon className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                        <ChevronDownIcon className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a8171]" />
                     </div>
                 </Field>
 
                 <button
                     type="button"
                     onClick={onApply}
-                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#ff2d3f] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#e11d2e]"
+                    className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#ffc400] px-4 py-2.5 text-sm font-bold text-[#1a1a1a] transition hover:bg-[#eab000]"
                 >
                     <SlidersIcon className="h-4 w-4" />
                     Apply Filter
@@ -124,7 +125,7 @@ export default function FilterPanel({
                 <button
                     type="button"
                     onClick={onReset}
-                    className="w-full text-center text-xs font-medium text-slate-400 underline-offset-2 hover:text-white hover:underline"
+                    className="w-full text-center text-xs font-medium text-[#71717a] underline-offset-2 hover:text-[#1a1a1a] hover:underline"
                 >
                     Clear all filters
                 </button>

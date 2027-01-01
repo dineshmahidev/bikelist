@@ -85,7 +85,8 @@ class VehicleController extends Controller
         }
 
         $removed = array_diff($current, $kept);
-        $photos = array_merge($kept, $this->storeFiles($newFiles));
+        $storedNew = $this->storeFiles($newFiles);
+        $photos = $this->orderedPhotos($request->input('photo_order', []), $kept, $storedNew);
 
         foreach ($removed as $path) {
             $this->deleteImage($path);
@@ -170,6 +171,8 @@ class VehicleController extends Controller
             'images.*' => ['image', 'max:4096'],
             'existing_images' => ['nullable', 'array'],
             'existing_images.*' => ['string'],
+            'photo_order' => ['nullable', 'array'],
+            'photo_order.*' => ['string'],
         ], [], [
             'interest_rate' => 'interest rate',
             'tenure_months' => 'tenure',
@@ -194,9 +197,62 @@ class VehicleController extends Controller
     /** Drop upload and kept-photo keys so they never reach the database. */
     private function withoutFileKeys(array $data): array
     {
-        unset($data['images'], $data['existing_images']);
+        unset($data['images'], $data['existing_images'], $data['photo_order']);
 
         return $data;
+    }
+
+    /**
+     * Interleave kept and newly uploaded photos in the order the form arranged them.
+     *
+     * @param  array<int, mixed>  $order
+     * @param  list<string>  $kept
+     * @param  list<string>  $storedNew
+     * @return list<string>
+     */
+    private function orderedPhotos(array $order, array $kept, array $storedNew): array
+    {
+        if ($order === []) {
+            return array_merge($kept, $storedNew);
+        }
+
+        $photos = [];
+        $usedKept = [];
+        $usedNew = [];
+
+        foreach ($order as $token) {
+            if (! is_string($token)) {
+                continue;
+            }
+
+            if (str_starts_with($token, 'kept:')) {
+                $idx = (int) substr($token, 5);
+                if (isset($kept[$idx]) && ! isset($usedKept[$idx])) {
+                    $usedKept[$idx] = true;
+                    $photos[] = $kept[$idx];
+                }
+            } elseif (str_starts_with($token, 'new:')) {
+                $idx = (int) substr($token, 4);
+                if (isset($storedNew[$idx]) && ! isset($usedNew[$idx])) {
+                    $usedNew[$idx] = true;
+                    $photos[] = $storedNew[$idx];
+                }
+            }
+        }
+
+        foreach ($kept as $idx => $path) {
+            if (! isset($usedKept[$idx])) {
+                $photos[] = $path;
+            }
+        }
+
+        foreach ($storedNew as $idx => $path) {
+            if (! isset($usedNew[$idx])) {
+                $photos[] = $path;
+            }
+        }
+
+        return $photos;
     }
 
     /**

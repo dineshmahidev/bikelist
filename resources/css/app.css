@@ -17,13 +17,13 @@
 
     body {
         font-family: var(--font-sans);
-        background-color: #08080a;
-        color: #f8fafc;
+        background-color: #fffdf5;
+        color: #1a1a1a;
     }
 
     ::selection {
-        background-color: #ff2d3f;
-        color: #fff;
+        background-color: #ffc400;
+        color: #1a1a1a;
     }
 
     [type='search']::-webkit-search-cancel-button {
@@ -34,7 +34,7 @@
     select option,
     datalist option {
         background-color: #ffffff;
-        color: #0f172a;
+        color: #1a1a1a;
     }
 }
 
@@ -119,12 +119,142 @@
     animation: modal-in 0.22s cubic-bezier(0.21, 1.02, 0.73, 1) both;
 }
 
+/* Hero slider layers */
+.hero-vehicle.is-active {
+    animation: hero-vehicle-in 0.9s cubic-bezier(0.21, 1.02, 0.73, 1) both;
+}
+
+.hero-copy.is-active > * {
+    animation: hero-text-in 0.55s cubic-bezier(0.21, 1.02, 0.73, 1) both;
+}
+
+.hero-copy.is-active > *:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.hero-copy.is-active > *:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.hero-copy.is-active > *:nth-child(3) {
+    animation-delay: 0.19s;
+}
+
+.hero-copy.is-active > *:nth-child(4) {
+    animation-delay: 0.26s;
+}
+
+.hero-copy.is-active > *:nth-child(5) {
+    animation-delay: 0.33s;
+}
+
+.hero-badge.is-active {
+    animation: hero-badge-in 0.7s cubic-bezier(0.21, 1.02, 0.73, 1) 0.25s both;
+}
+
+@keyframes hero-vehicle-in {
+    from {
+        opacity: 0;
+        transform: translateX(48px) scale(1.06);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes hero-text-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hero-badge-in {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) rotate(-3deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+/* Mobile menu drawer */
+.drawer-overlay {
+    animation: drawer-fade 0.25s ease-out both;
+}
+
+.drawer-panel {
+    animation: drawer-in 0.3s cubic-bezier(0.21, 1.02, 0.73, 1) both;
+}
+
+@keyframes drawer-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes drawer-in {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Amazon-style flip card */
+.flip-card {
+    perspective: 1400px;
+}
+
+.flip-inner {
+    position: relative;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.flip-card:hover .flip-inner,
+.flip-card:focus-within .flip-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-face {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+.flip-back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
     .toast-in,
     .modal-in,
     .skeleton::after,
     .spinner,
-    .animate-ping {
+    .animate-ping,
+    .hero-vehicle.is-active,
+    .hero-copy.is-active > *,
+    .hero-badge.is-active,
+    .drawer-overlay,
+    .drawer-panel {
         animation: none !important;
+    }
+
+    .flip-inner {
+        transition: none;
     }
 }

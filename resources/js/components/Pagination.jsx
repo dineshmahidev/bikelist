@@ -19,7 +19,7 @@ export default function Pagination({ meta, onChange }) {
 
     return (
         <div className="flex flex-col items-center justify-between gap-3 px-1 pt-4 sm:flex-row">
-            <p className="text-sm text-slate-500 tabular-nums">
+            <p className="text-sm text-[#8a8171] tabular-nums">
                 Showing <span className="font-medium text-slate-700">{from ?? 0}</span>–
                 <span className="font-medium text-slate-700">{to ?? 0}</span> of{' '}
                 <span className="font-medium text-slate-700">{total}</span>
@@ -30,14 +30,14 @@ export default function Pagination({ meta, onChange }) {
                     type="button"
                     onClick={() => onChange(current_page - 1)}
                     disabled={current_page <= 1}
-                    className={`${btn} border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40`}
+                    className={`${btn} border border-slate-200 bg-white text-[#b8ae97] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40`}
                 >
                     Prev
                 </button>
 
                 {pages.map((page, i) =>
                     page === '…' ? (
-                        <span key={`gap-${i}`} className="px-1 text-sm text-slate-400">
+                        <span key={`gap-${i}`} className="px-1 text-sm text-[#71717a]">
                             …
                         </span>
                     ) : (
@@ -48,8 +48,8 @@ export default function Pagination({ meta, onChange }) {
                             aria-current={page === current_page ? 'page' : undefined}
                             className={`${btn} ${
                                 page === current_page
-                                    ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-600/30'
-                                    : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                                    ? 'bg-indigo-600 text-[#1a1a1a] shadow-sm shadow-indigo-600/30'
+                                    : 'border border-slate-200 bg-white text-[#b8ae97] hover:bg-slate-50'
                             }`}
                         >
                             {page}
@@ -61,7 +61,7 @@ export default function Pagination({ meta, onChange }) {
                     type="button"
                     onClick={() => onChange(current_page + 1)}
                     disabled={current_page >= last_page}
-                    className={`${btn} border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40`}
+                    className={`${btn} border border-slate-200 bg-white text-[#b8ae97] hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40`}
                 >
                     Next
                 </button>
